@@ -12,33 +12,39 @@ function Card() {
   function searchmovie(e) {
     setInput(e.target.value);
   }
-  async function handlesearch(title) {
+  async function handlesearch(input) {
     console.log(input);
-    const response = await fetch(`${API_URL}&s=${title}`);
+    const response = await fetch(`${API_URL}&s=${input}`);
     const data = await response.json();
     console.log(data);
     setMovies(data.Search)
-    console.log(title);
-
   }
   useEffect(() => {
-    handlesearch(title);
+    handlesearch("movie");
   }, []);
 
   return (
     <div className="container">
       <div className="input-field">
-        <FaSearch className="icon-set" onClick={handlesearch} />
+        <FaSearch className="icon-set" onClick={() => handlesearch(input || "movie")}  />
         <input
           type="text"
           placeholder="Enter Your Movie"
           value={input}
           onChange={searchmovie}
         />
-        <div className="card">
-          <div className="card-list"></div>
-        </div>
       </div>
+        <div className="card">
+          <div className="card-list">
+     {movies.map(({Title,Year,Poster,imdbID})=>(
+        <ul key={imdbID}>
+           <img src={Poster} alt={Title} width="200" />
+          <li>{Title}</li>
+          <li>{Year}</li>
+        </ul>
+      ))}
+          </div>
+        </div>
     </div>
   );
 }
